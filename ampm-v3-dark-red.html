@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM/PM Rooter & Plumbing — Ojai, CA | 24/7 Emergency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111111;
+    --dark-2: #1a1a1a;
+    --dark-3: #222222;
+    --red: #c41e1e;
+    --red-bright: #e02020;
+    --gold: #d4a017;
+    --gold-light: #f0be30;
+    --white: #f5f0e8;
+    --white-pure: #ffffff;
+    --gray: #888;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 0.95;
+  }
+
+  /* EMERGENCY BANNER */
+  .emergency-bar {
+    background: var(--red);
+    padding: 10px 5vw;
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .emergency-bar a { color: white; text-decoration: none; font-weight: 600; }
+  .blink-dot {
+    width: 8px; height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: blinkred 1s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes blinkred { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logo-slash {
+    color: var(--red);
+    font-size: 30px;
+  }
+
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    color: rgba(245,240,232,0.45);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0 18px;
+    height: 64px;
+    display: flex; align-items: center;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-links a:hover { color: var(--white); border-bottom-color: var(--red); }
+
+  .nav-phone-cta {
+    background: var(--red);
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 3px;
+    margin-left: 12px;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    border-bottom: none !important;
+    font-size: 14px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-phone-cta:hover { background: var(--red-bright) !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--black);
+    padding: 0 5vw;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 0;
+    min-height: 90vh;
+    align-items: center;
+  }
+
+  /* Giant watermark */
+  .hero-watermark {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 22vw, 340px);
+    color: rgba(255,255,255,0.025);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* Diagonal stripe accent */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 380px;
+    width: 4px;
+    background: var(--red);
+    opacity: 0.6;
+  }
+
+  .hero-content {
+    padding: 80px 5vw 80px 0;
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow-line { width: 40px; height: 2px; background: var(--red); }
+  .eyebrow-text {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  h1.hero-h1 {
+    font-size: clamp(80px, 12vw, 160px);
+    color: var(--white);
+    line-height: 0.88;
+    margin-bottom: 10px;
+  }
+
+  h1.hero-h1 .accent { color: var(--red); }
+  h1.hero-h1 .gold { color: var(--gold); }
+
+  .hero-tagline {
+    font-size: 17px;
+    color: rgba(245,240,232,0.5);
+    max-width: 500px;
+    margin: 24px 0 40px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+  .btn-red {
+    background: var(--red);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 3px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-red:hover { background: var(--red-bright); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 32px;
+    border-radius: 3px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+
+  .hero-trust-row {
+    display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .trust-pill {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: rgba(245,240,232,0.5);
+    font-weight: 400;
+  }
+
+  .trust-pill::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* RIGHT PANEL */
+  .hero-panel {
+    background: var(--dark-2);
+    border-left: 1px solid var(--border);
+    padding: 48px 36px;
+    display: flex; flex-direction: column;
+    min-height: 90vh;
+    justify-content: center;
+    position: relative; z-index: 2;
+  }
+
+  .panel-phone {
+    text-align: center;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-phone p {
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+
+  .panel-phone a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    display: block;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .panel-phone a:hover { color: var(--gold); }
+
+  .panel-phone .avail {
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .panel-form h3 {
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .panel-form .fgroup { margin-bottom: 12px; }
+  .panel-form input,
+  .panel-form select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .panel-form input::placeholder { color: rgba(245,240,232,0.3); }
+  .panel-form input:focus,
+  .panel-form select:focus { border-color: rgba(245,240,232,0.3); }
+  .panel-form select option { background: var(--dark); }
+
+  .panel-submit {
+    width: 100%; padding: 14px;
+    background: var(--gold);
+    color: var(--black);
+    border: none; border-radius: 3px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background 0.2s;
+  }
+  .panel-submit:hover { background: var(--gold-light); }
+
+  .panel-note {
+    font-size: 11px; color: var(--gray);
+    text-align: center; margin-top: 10px;
+  }
+
+  /* SERVICES — full-width bold list */
+  .services-section {
+    padding: 96px 5vw;
+    background: var(--dark);
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    flex-wrap: wrap; gap: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-header h2 {
+    font-size: clamp(48px, 7vw, 96px);
+    color: var(--white);
+    line-height: 0.9;
+  }
+
+  .section-header p {
+    font-size: 15px; color: var(--gray);
+    max-width: 380px; line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .services-list-full {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .svc-row {
+    background: var(--dark);
+    padding: 36px 32px;
+    display: flex; align-items: flex-start;
+    gap: 24px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .svc-row:hover { background: var(--dark-2); }
+
+  .svc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--red);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.6;
+    width: 52px;
+  }
+
+  .svc-info h3 {
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .svc-info p {
+    font-size: 14px; color: var(--gray);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .svc-tag {
+    display: inline-block;
+    background: rgba(196,30,30,0.15);
+    border: 1px solid rgba(196,30,30,0.3);
+    color: #ff6b6b;
+    font-size: 10px; font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* BIG STATS */
+  .stats-section {
+    background: var(--red);
+    padding: 72px 5vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: var(--red);
+  }
+
+  .stat-block {
+    background: var(--red);
+    padding: 32px 28px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-block:last-child { border: none; }
+
+  .stat-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: white;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  /* REVIEWS */
+  .reviews-section { padding: 96px 5vw; background: var(--black); }
+
+  .reviews-section .section-header h2 { color: var(--white); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .rev-card {
+    background: var(--dark);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .rev-card:hover { background: var(--dark-2); }
+
+  .rev-stars {
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .rev-text {
+    font-size: 16px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.75;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rev-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .rev-initials {
+    width: 42px; height: 42px;
+    border-radius: 3px;
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .rev-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .rev-loc { font-size: 13px; color: var(--gray); }
+
+  /* AREAS */
+  .area-section {
+    padding: 96px 5vw;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .area-section h2 {
+    font-size: clamp(52px, 7vw, 88px);
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .area-section > div > p {
+    color: var(--gray); font-size: 16px; line-height: 1.7;
+    font-weight: 300; margin-bottom: 40px;
+  }
+
+  .area-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+
+  .area-tag {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 13px;
+    color: rgba(245,240,232,0.6);
+    transition: all 0.2s;
+  }
+  .area-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* CTA FINAL */
+  .final-cta {
+    background: var(--black);
+    padding: 100px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'CALL NOW';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 20vw, 280px);
+    color: rgba(255,255,255,0.02);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .final-cta h2 {
+    font-size: clamp(56px, 10vw, 120px);
+    color: var(--white);
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+
+  .final-cta h2 span { color: var(--red); }
+
+  .final-cta-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    color: var(--gold);
+    text-decoration: none;
+    display: block;
+    margin: 20px 0 40px;
+    letter-spacing: 0.03em;
+    position: relative; z-index: 1;
+    transition: color 0.2s;
+  }
+  .final-cta-phone:hover { color: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #040404;
+    color: rgba(245,240,232,0.35);
+    padding: 56px 5vw 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-inner h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.25);
+    margin-bottom: 16px;
+  }
+
+  .footer-inner ul { list-style: none; }
+  .footer-inner ul li { margin-bottom: 10px; }
+  .footer-inner ul li a {
+    color: rgba(245,240,232,0.35);
+    text-decoration: none;
+    font-size: 14px; font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-inner ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex; justify-content: space-between;
+    font-size: 12px; flex-wrap: wrap; gap: 10px;
+  }
+
+  /* form success */
+  .panel-success { display: none; text-align: center; padding: 20px 0; }
+  .panel-success h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .panel-success p { font-size: 14px; color: var(--gray); font-weight: 300; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-panel { min-height: auto; border-left: none; border-top: 1px solid var(--border); }
+    .hero::after { display: none; }
+    .hero-watermark { display: none; }
+    .stats-section { grid-template-columns: repeat(2, 1fr); }
+    .services-list-full { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .area-section { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .stats-section { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-eyebrow { animation: slideIn 0.5s ease both; }
+  h1.hero-h1 { animation: slideIn 0.5s 0.1s ease both; }
+  .hero-tagline { animation: slideIn 0.5s 0.2s ease both; }
+  .hero-ctas { animation: slideIn 0.5s 0.3s ease both; }
+  .hero-trust-row { animation: slideIn 0.5s 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar">
+  <span class="blink-dot"></span>
+  <span>EMERGENCY PLUMBING — 24 HOURS A DAY, 7 DAYS A WEEK</span>
+  <a href="tel:+18055550100">CALL NOW: (805) 555-0100</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-text" href="#">
+    AM<span class="logo-slash">/</span>PM ROOTER
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#areas">Areas</a></li>
+    <li><a href="tel:+18055550100" class="nav-phone-cta">CALL NOW</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-watermark">PLUMBING</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Ojai, CA &amp; Ventura County</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="accent">FAST.</span><br>
+      <span class="gold">HONEST.</span><br>
+      FIXED.
+    </h1>
+    <p class="hero-tagline">AM/PM Rooter & Plumbing — Ojai's 24/7 emergency plumber. No extra charge for nights, weekends, or holidays. Licensed, insured, and on the way in under an hour.</p>
+    <div class="hero-ctas">
+      <a class="btn-red" href="tel:+18055550100">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="white"><path d="M3 2h3l1.5 4L6 7.5A11 11 0 0010.5 12l1.5-1.5 4 1.5V15a1 1 0 01-1 1C6.3 16 2 11.7 2 3a1 1 0 011-1z"/></svg>
+        CALL (805) 555-0100
+      </a>
+      <a class="btn-ghost" href="#contact">GET A FREE QUOTE</a>
+    </div>
+    <div class="hero-trust-row">
+      <span class="trust-pill">Licensed &amp; Insured</span>
+      <span class="trust-pill">24/7 Emergency</span>
+      <span class="trust-pill">No Hidden Fees</span>
+      <span class="trust-pill">Same-Day Service</span>
+      <span class="trust-pill">Locally Owned</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="hero-panel" id="contact">
+    <div class="panel-phone">
+      <p>Call or text 24 hours a day</p>
+      <a href="tel:+18055550100">(805) 555-0100</a>
+      <div class="avail">⚡ Available right now</div>
+    </div>
+    <div class="panel-form" id="panelForm">
+      <h3>Free Quote Request</h3>
+      <div class="fgroup"><input type="text" placeholder="Your name"></div>
+      <div class="fgroup"><input type="tel" placeholder="Phone number"></div>
+      <div class="fgroup">
+        <select>
+          <option value="">Problem type…</option>
+          <option>Drain Clog</option>
+          <option>Rooter / Sewer</option>
+          <option>Burst Pipe / Leak</option>
+          <option>Water Heater</option>
+          <option>Toilet Issue</option>
+          <option>Emergency</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fgroup"><input type="text" placeholder="Your city"></div>
+      <button class="panel-submit" onclick="submitPanel()">SEND REQUEST →</button>
+      <p class="panel-note">We call back within 30 minutes.</p>
+    </div>
+    <div class="panel-success" id="panelSuccess">
+      <div style="font-size:48px; margin-bottom:12px;">✅</div>
+      <h4>REQUEST RECEIVED</h4>
+      <p style="margin-bottom:16px;">We'll call you back shortly.</p>
+      <p>Urgent? Call us directly:<br><a href="tel:+18055550100" style="color:var(--gold); font-weight:600;">(805) 555-0100</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-block">
+    <div class="stat-big">24/7</div>
+    <div class="stat-desc">Always Available</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-big">&lt;1hr</div>
+    <div class="stat-desc">Emergency Response</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-big">500+</div>
+    <div class="stat-desc">Jobs Completed</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-big">$0</div>
+    <div class="stat-desc">After-Hours Surcharge</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div>
+      <span class="section-label">What We Fix</span>
+      <h2>Our Services</h2>
+    </div>
+    <p>Every plumbing job handled by licensed technicians. Upfront pricing. Quality parts. Guaranteed work.</p>
+  </div>
+  <div class="services-list-full">
+    <div class="svc-row">
+      <div class="svc-num">01</div>
+      <div class="svc-info">
+        <span class="svc-tag">Most Common</span>
+        <h3>Drain Cleaning</h3>
+        <p>Hydro-jetting and rooter equipment to blast through any clog — kitchen, bathroom, floor drains, and laundry lines.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">02</div>
+      <div class="svc-info">
+        <span class="svc-tag">Specialty</span>
+        <h3>Rooter & Sewer Service</h3>
+        <p>Tree root intrusions, collapsed lines, main sewer blockages — cleared and repaired with professional rooter technology.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">03</div>
+      <div class="svc-info">
+        <span class="svc-tag">Emergency</span>
+        <h3>Leak Detection & Repair</h3>
+        <p>Slab leaks, pipe bursts, wall leaks — found fast with pro equipment and repaired right the first time.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">04</div>
+      <div class="svc-info">
+        <h3>Water Heater Service</h3>
+        <p>Same-day repair and replacement of tank and tankless water heaters. Back to hot water fast.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">05</div>
+      <div class="svc-info">
+        <h3>Toilets & Fixtures</h3>
+        <p>Running toilets, clogged toilets, broken fixtures, and new installations. Fast, clean work.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">06</div>
+      <div class="svc-info">
+        <span class="svc-tag">24/7</span>
+        <h3>Emergency Plumbing</h3>
+        <p>Any time of day or night. Burst pipes, sewage backups, flooding. We respond to Ojai and all surrounding areas in under an hour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-header">
+    <div>
+      <span class="section-label">Customer Reviews</span>
+      <h2>What Ojai<br>Says About Us</h2>
+    </div>
+    <a href="https://www.yelp.com/biz/am-pm-rooter-and-plumbing-ojai" target="_blank" style="background:transparent; color:rgba(245,240,232,0.5); border:1px solid var(--border); padding:12px 22px; border-radius:3px; text-decoration:none; font-size:13px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; transition:all 0.2s; display:inline-block;" onmouseover="this.style.color='white'; this.style.borderColor='rgba(255,255,255,0.3)'" onmouseout="this.style.color='rgba(245,240,232,0.5)'; this.style.borderColor='var(--border)'">⭐ View All on Yelp</a>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Called at 11pm — burst pipe under the sink. They were here in 45 minutes. Fixed it, cleaned up, fair price. These are my plumbers now, no question."</p>
+      <div class="rev-author">
+        <div class="rev-initials">SM</div>
+        <div><div class="rev-name">Sarah M.</div><div class="rev-loc">Ojai, CA</div></div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Two other plumbers couldn't fix my sewer issue. AM/PM diagnosed it correctly in 20 minutes and had it cleared within the hour. Wish I'd called them first."</p>
+      <div class="rev-author">
+        <div class="rev-initials">RG</div>
+        <div><div class="rev-name">Robert G.</div><div class="rev-loc">Oak View, CA</div></div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Water heater replacement — next morning, done in two hours, exactly the quoted price. Professional, tidy, and completely honest. That combo is rare. Highly recommend."</p>
+      <div class="rev-author">
+        <div class="rev-initials">LT</div>
+        <div><div class="rev-name">Linda T.</div><div class="rev-loc">Ventura, CA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="area-section" id="areas">
+  <div>
+    <span class="section-label">Where We Serve</span>
+    <h2>Ojai Valley &amp; Ventura County</h2>
+    <p>Based in Ojai, we cover a 30-mile radius across Ventura County. Call to confirm we cover your neighborhood.</p>
+    <div class="area-tags">
+      <span class="area-tag">Ojai</span>
+      <span class="area-tag">Oak View</span>
+      <span class="area-tag">Meiners Oaks</span>
+      <span class="area-tag">Ventura</span>
+      <span class="area-tag">Santa Paula</span>
+      <span class="area-tag">Fillmore</span>
+      <span class="area-tag">Carpinteria</span>
+      <span class="area-tag">Oxnard</span>
+      <span class="area-tag">Camarillo</span>
+      <span class="area-tag">Thousand Oaks</span>
+      <span class="area-tag">Moorpark</span>
+      <span class="area-tag">Simi Valley</span>
+    </div>
+  </div>
+  <div>
+    <div style="background:var(--dark-2); border:1px solid var(--border); border-radius:4px; padding:48px; text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:100px; color:var(--red); line-height:1; opacity:0.6; margin-bottom:12px;">📍</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--white); margin-bottom:6px; letter-spacing:0.03em;">OJAI, CA 93023</div>
+      <div style="font-size:14px; color:var(--gray); margin-bottom:36px;">Ventura County & Surrounding Areas</div>
+      <a href="tel:+18055550100" class="btn-red" style="display:inline-flex; justify-content:center;">CALL TO CONFIRM COVERAGE</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2>PLUMBING PROBLEM?<br><span>WE'RE READY NOW.</span></h2>
+  <a href="tel:+18055550100" class="final-cta-phone">(805) 555-0100</a>
+  <a href="#contact" class="btn-ghost" style="display:inline-block;">OR REQUEST A QUOTE ONLINE</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:24px; color:rgba(245,240,232,0.7); letter-spacing:0.05em; margin-bottom:12px;">AM/PM ROOTER & PLUMBING</div>
+      <p style="font-size:14px; line-height:1.7; max-width:300px; font-weight:300;">Locally owned and operated plumbing company serving Ojai and Ventura County. Available 24/7 for emergencies — no extra charge.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Drain Cleaning</a></li>
+        <li><a href="#services">Rooter Service</a></li>
+        <li><a href="#services">Leak Repair</a></li>
+        <li><a href="#services">Water Heaters</a></li>
+        <li><a href="#services">Emergency Plumbing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+18055550100">(805) 555-0100</a></li>
+        <li><a href="#contact">Request a Quote</a></li>
+        <li><a href="https://www.yelp.com/biz/am-pm-rooter-and-plumbing-ojai" target="_blank">Yelp Reviews</a></li>
+        <li><a href="#areas">Service Areas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AM/PM Rooter & Plumbing. Ojai, CA. All rights reserved.</span>
+    <span>Licensed Contractor — Lic #[NUMBER]</span>
+  </div>
+</footer>
+
+<script>
+function submitPanel() {
+  document.getElementById('panelForm').style.display = 'none';
+  document.querySelector('.panel-note').style.display = 'none';
+  document.getElementById('panelSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
